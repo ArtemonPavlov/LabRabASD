@@ -3,7 +3,6 @@ package LabRab5;
 public class BinarySearchTree {
 
     TreeNode root;
-    // это чё за поебень я хуй знает
     public BinarySearchTree() {
         root = null;
     }
@@ -101,6 +100,26 @@ public class BinarySearchTree {
             node = node.left;
         }
         return node;
+    }
+
+    public void print() {
+        if (root == null) {
+            System.out.println("пусто");
+        } else {
+            System.out.println(root.key);
+
+            printBranch(root.left, "    ", "слева");
+            printBranch(root.right, "    ", "справа");
+        }
+    }
+
+    private void printBranch(TreeNode node, String indent, String side) {
+        if (node == null) {
+            return;
+        }
+        System.out.println(indent + side + ": " + node.key);
+        printBranch(node.left, indent + "    ", "слева");
+        printBranch(node.right, indent + "    ", "справа");
     }
     //--Внутренние методы
 }
